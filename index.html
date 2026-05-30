@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 2026 World Cup - Master Group Stage Timeline</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,600;0,800;1,900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pitch-dark: #06130a;
+            --pitch-deep: #020704;
+            --neon-green: #00ff87;
+            --neon-crimson: #ff3366;
+            --glass-bg: rgba(10, 25, 15, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-button: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--pitch-deep);
+            background-image: 
+                radial-gradient(circle at 50% 50%, var(--pitch-dark) 0%, var(--pitch-deep) 100%),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 60px, transparent 60px, transparent 120px);
+            font-family: 'Outfit', sans-serif;
+            color: #e0e6ed;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 
+                        inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 2.8rem;
+            text-align: center;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 30%, var(--neon-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 12px rgba(0,255,135,0.15);
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            font-size: 1rem;
+            text-align: center;
+            color: #8fa095;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        /* Interactive Week Controller Menu */
+        .week-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .week-btn {
+            background: var(--glass-button);
+            border: 1px solid var(--glass-border);
+            color: #a3b8ab;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .week-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border-color: rgba(0, 255, 135, 0.3);
+        }
+
+        .week-btn.active {
+            background: var(--neon-green);
+            color: var(--pitch-deep);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 135, 0.4);
+        }
+
+        /* Timeline Backbone */
+        .timeline {
+            position: relative;
+            margin: 20px 0;
+            padding-left: 35px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--neon-green), rgba(0,255,135,0.1));
+            box-shadow: 0 0 8px rgba(0, 255, 135, 0.4);
+        }
+
+        /* Match Card Element */
+        .match-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 25px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .match-card:hover {
+            transform: translateX(6px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 255, 135, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 255, 135, 0.08);
+        }
+
+        .match-card::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 26px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--neon-green);
+            border: 3px solid var(--pitch-deep);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green);
+            z-index: 2;
+        }
+
+        .match-time {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .match-teams {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+
+        /* Watch Live Stream Button Styling */
+        .watch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .watch-btn:hover {
+            background: #ffffff;
+            color: var(--pitch-deep);
+            border-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Red Work Conflict Cards (Tuesdays 7 AM - 5 PM) */
+        .work-conflict {
+            background: rgba(255, 51, 102, 0.07) !important;
+            border: 1px solid rgba(255, 51, 102, 0.35) !important;
+            box-shadow: 0 8px 32px rgba(255, 51, 102, 0.15) !important;
+        }
+
+        .work-conflict:hover {
+            border-color: var(--neon-crimson) !important;
+            background: rgba(255, 51, 102, 0.12) !important;
+        }
+
+        .work-conflict .match-time {
+            color: var(--neon-crimson);
+        }
+        
+        .work-conflict::before {
+            background-color: var(--neon-crimson);
+            box-shadow: 0 0 10px var(--neon-crimson);
+        }
+
+        .work-conflict .watch-btn {
+            background: rgba(255, 51, 102, 0.15);
+            border-color: rgba(255, 51, 102, 0.4);
+            color: #ffccd7;
+        }
+
+        .work-conflict .watch-btn:hover {
+            background: var(--neon-crimson);
+            color: #ffffff;
+            border-color: var(--neon-crimson);
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+        }
+
+        .alert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            background: var(--neon-crimson);
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-top: 12px;
+            margin-right: 10px;
+        }
+
+        .no-matches {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #6a7e71;
+            padding: 40px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>FIFA World Cup 2026</h1>
+    <h2 id="week-display">Group Stage Schedule</h2>
+    
+    <div class="week-nav">
+        <button class="week-btn" id="btn-w1" onclick="changeWeek(0)">Week 1</button>
+        <button class="week-btn" id="btn-w2" onclick="changeWeek(1)">Week 2</button>
+        <button class="week-btn" id="btn-w3" onclick="changeWeek(2)">Week 3</button>
+    </div>
+
+    <div class="timeline" id="timeline">
+        </div>
+</div>
+
+<script>
+    // Group Stage master match database parsed into exact ISO timestamps
+    const matches = [
+        // WEEK 1
+        { teams: "Mexico vs. South Africa", date: "2026-06-11T15:00:00-04:00" },
+        { teams: "South Korea vs. Czechia", date: "2026-06-11T22:00:00-04:00" },
+        { teams: "Canada vs. Bosnia and Herzegovina", date: "2026-06-12T15:00:00-04:00" },
+        { teams: "USA vs. Paraguay", date: "2026-06-12T21:00:00-04:00" },
+        { teams: "Qatar vs. Switzerland", date: "2026-06-13T15:00:00-04:00" },
+        { teams: "Brazil vs. Morocco", date: "2026-06-13T18:00:00-04:00" },
+        { teams: "Haiti vs. Scotland", date: "2026-06-13T21:00:00-04:00" },
+        { teams: "Australia vs. Türkiye", date: "2026-06-14T00:00:00-04:00" },
+        { teams: "Germany vs. Curaçao", date: "2026-06-14T12:00:00-04:00" },
+        { teams: "Netherlands vs. Japan", date: "2026-06-14T15:00:00-04:00" },
+        { teams: "Ivory Coast vs. Ecuador", date: "2026-06-14T18:00:00-04:00" },
+        { teams: "Sweden vs. Tunisia", date: "2026-06-14T21:00:00-04:00" },
+        
+        // WEEK 2
+        { teams: "Spain vs. Cape Verde", date: "2026-06-15T12:00:00-04:00" },
+        { teams: "Belgium vs. Egypt", date: "2026-06-15T15:00:00-04:00" },
+        { teams: "Saudi Arabia vs. Uruguay", date: "2026-06-15T18:00:00-04:00" },
+        { teams: "Iran vs. New Zealand", date: "2026-06-15T21:00:00-04:00" },
+        { teams: "France vs. Senegal", date: "2026-06-16T15:00:00-04:00" }, // Work Hours Conflict
+        { teams: "Iraq vs. Norway", date: "2026-06-16T18:00:00-04:00" },
+        { teams: "Argentina vs. Algeria", date: "2026-06-16T21:00:00-04:00" },
+        { teams: "Austria vs. Jordan", date: "2026-06-17T00:00:00-04:00" },
+        { teams: "Portugal vs. Uzbekistan", date: "2026-06-17T13:00:00-04:00" },
+        { teams: "England vs. Croatia", date: "2026-06-17T16:00:00-04:00" },
+        { teams: "Ghana vs. Panama", date: "2026-06-17T19:00:00-04:00" },
+        { teams: "Czechia vs. South Africa", date: "2026-06-18T12:00:00-04:00" },
+        { teams: "Switzerland vs. Bosnia", date: "2026-06-18T15:00:00-04:00" },
+        { teams: "Canada vs. Qatar", date: "2026-06-18T18:00:00-04:00" },
+        { teams: "Mexico vs. South Korea", date: "2026-06-18T21:00:00-04:00" },
+        { teams: "Türkiye vs. Paraguay", date: "2026-06-19T00:00:00-04:00" },
+        { teams: "USA vs. Australia", date: "2026-06-19T15:00:00-04:00" },
+        { teams: "Scotland vs. Morocco", date: "2026-06-19T15:00:00-04:00" },
+        { teams: "Brazil vs. Haiti", date: "2026-06-19T21:00:00-04:00" },
+        
+        // WEEK 3
+        { teams: "Argentina vs. Austria", date: "2026-06-22T13:00:00-04:00" },
+        { teams: "France vs. Iraq", date: "2026-06-22T17:00:00-04:00" },
+        { teams: "Norway vs. Senegal", date: "2026-06-22T20:00:00-04:00" },
+        { teams: "Jordan vs. Algeria", date: "2026-06-22T23:00:00-04:00" },
+        { teams: "Portugal vs. Uzbekistan", date: "2026-06-23T13:00:00-04:00" }, // Work Hours Conflict
+        { teams: "England vs. Ghana", date: "2026-06-23T16:00:00-04:00" },    // Work Hours Conflict
+        { teams: "Panama vs. Croatia", date: "2026-06-23T19:00:00-04:00" },
+        { teams: "Colombia vs. Congo DR", date: "2026-06-23T22:00:00-04:00" }
+    ];
+
+    // Calendar blocks defining the tournament structural windows
+    const tournamentWeeks = [
+        { start: new Date("2026-06-07T00:00:00"), end: new Date("2026-06-13T23:59:59") }, // Week 1 block
+        { start: new Date("2026-06-14T00:00:00"), end: new Date("2026-06-20T23:59:59") }, // Week 2 block
+        { start: new Date("2026-06-21T00:00:00"), end: new Date("2026-06-27T23:59:59") }  // Week 3 block
+    ];
+
+    let currentActiveWeekIndex = 0;
+
+    function initSystemSchedule() {
+        const today = new Date();
+        
+        // System date check: default focus on active week, fall back to Week 1 if out of tournament scope
+        let activeWeekIndex = 0;
+        tournamentWeeks.forEach((week, index) => {
+            if (today >= week.start && today <= week.end) {
+                activeWeekIndex = index;
+            }
+        });
+        
+        changeWeek(activeWeekIndex);
+    }
+
+    function changeWeek(weekIndex) {
+        currentActiveWeekIndex = weekIndex;
+        
+        // Manage navigation menu active classes
+        document.querySelectorAll('.week-btn').forEach((btn, idx) => {
+            if(idx === weekIndex) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+
+        renderTimeline(tournamentWeeks[weekIndex].start, tournamentWeeks[weekIndex].end);
+    }
+
+    function renderTimeline(startOfWeek, endOfWeek) {
+        // UI Heading Management
+        const formatOptions = { month: 'long', day: 'numeric', year: 'numeric' };
+        document.getElementById('week-display').innerText = 
+            `${startOfWeek.toLocaleDateString('en-US', formatOptions)} ── ${endOfWeek.toLocaleDateString('en-US', formatOptions)}`;
+
+        const timelineContainer = document.getElementById('timeline');
+        timelineContainer.innerHTML = '';
+
+        // Filtering dataset for the loaded timeline window
+        const filteredMatches = matches.filter(match => {
+            const matchDate = new Date(match.date);
+            return matchDate >= startOfWeek && matchDate <= endOfWeek;
+        });
+
+        if (filteredMatches.length === 0) {
+            timelineContainer.innerHTML = `<div class="no-matches">⚽ No Group Stage Matches scheduled during this target span.</div>`;
+            return;
+        }
+
+        // Card generation pipeline
+        filteredMatches.forEach(match => {
+            const dateObj = new Date(match.date);
+            
+            const displayDay = dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+            const displayTime = dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+            
+            // Conflict validation constraints logic
+            const isTuesday = dateObj.toLocaleString('en-US', {weekday: 'short', timeZone: 'America/New_York'}) === 'Tue';
+            const hourET = parseInt(dateObj.toLocaleString('en-US', {hour: 'numeric', hour12: false, timeZone: 'America/New_York'}), 10);
+            
+            // Evaluates matches starting Tuesday between 7:00 AM up to 5:00 PM (17:00 hours)
+            const workConflict = isTuesday && hourET >= 7 && hourET < 17;
+
+            const card = document.createElement('div');
+            card.className = `match-card ${workConflict ? 'work-conflict' : ''}`;
+            
+            card.innerHTML = `
+                <div class="match-time">${displayDay} @ ${displayTime} ET</div>
+                <div class="match-teams">${match.teams}</div>
+                <div>
+                    ${workConflict ? '<div class="alert-badge">⏱️ Work Conflict Alert</div>' : ''}
+                    <a href="https://www.foxsports.com/live" target="_blank" class="watch-btn">📺 Watch Live on Fox</a>
+                </div>
+            `;
+            timelineContainer.appendChild(card);
+        });
+    }
+
+    // Run core configuration script on page initialization
+    initSystemSchedule();
+</script>
+
+</body>
+</html>
